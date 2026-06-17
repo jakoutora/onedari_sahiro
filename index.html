@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おねだりさひろの晩餐会 - エンドレスサバイバル</title>
+    <!-- Tailwind CSS for high fidelity responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for high-quality synthetic audio & interactive SFX -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #f3edf7 0%, #e8f3f0 100%);
+            overflow-x: hidden;
+            user-select: none;
+            color: #374151; /* slate-700 */
+        }
+        .title-font {
+            font-family: 'Cherry Bomb One', cursive;
+        }
+        /* Custom scrollbar matching pastel theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1eef5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4c5e2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bfaecf;
+        }
+        /* Custom 3D perspective and card animations */
+        .card-perspective {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+        }
+        .card-inner:hover {
+            transform: translateY(-10px) rotateY(6deg) rotateX(3deg);
+            box-shadow: 0 10px 20px -5px rgba(180, 160, 200, 0.4), 0 5px 8px -5px rgba(244, 143, 177, 0.2);
+        }
+        .card-selected {
+            transform: translateY(-15px) scale(1.03) !important;
+            border-color: #f48fb1 !important;
+            box-shadow: 0 0 14px rgba(244, 143, 177, 0.6) !important;
+        }
+        /* Pulse for target parameters */
+        @keyframes subtle-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(244, 143, 177, 0.3)); }
+            50% { transform: scale(1.02); filter: drop-shadow(0 0 8px rgba(244, 143, 177, 0.5)); }
+        }
+        .pulse-target {
+            animation: subtle-pulse 2.5s infinite ease-in-out;
+        }
+        /* Yaminabe vibration */
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+        .yaminabe-active {
+            animation: vibrate 0.5s infinite linear;
+        }
+        /* Floating animations for SVGs matching the singing girl theme */
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(1deg); }
+        }
+        .sahiro-float {
+            animation: float-gentle 4s infinite ease-in-out;
+        }
+        /* Dialogue box typewriter effect helper */
+        .typing::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Intro / Setup Screen Overlay (Pastel themed card style) -->
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-purple-950/80 backdrop-blur-md px-4 text-center">
+        <!-- Magic Circle Background Effect -->
+        <div class="absolute w-[500px] h-[500px] bg-pink-300/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        
+        <div class="max-w-xl w-full bg-white/95 p-8 rounded-3xl border border-pink-200/60 shadow-2xl text-slate-800 relative">
+            <div class="mb-2">
+                <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full border border-pink-200">
+                    <i class="fa-solid fa-music mr-1 animate-bounce"></i> SonyMusic VEE Fan Made Game
+                </span>
+            </div>
+            <h1 class="title-font text-4xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 mb-2 drop-shadow-sm tracking-wider">
+                おねだりさひろの<br>晩餐会
+            </h1>
+            <div class="bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-black px-3 py-1 rounded-md inline-block mb-4 transform -rotate-2">
+                エンドレスサバイバル！！
+            </div>
+            <p class="text-xs md:text-sm text-slate-600 mb-6 font-semibold leading-relaxed">
+                食べることが大好きな女の子「羽澄さひろ」をおもてなし！<br>
+                甘味・辛味・珍味を上手に調合し、彼女の好みにぴったりなご飯を作り続けよう。<br>
+                <strong>さひろちゃんを満足させて高得点を目指せ！</strong>
+            </p>
+
+            <!-- Guide grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8 text-left text-xs text-slate-700">
+                <div class="bg-pink-50/50 p-3 rounded-xl border border-pink-100">
+                    <div class="font-bold text-pink-600 mb-1"><i class="fa-solid fa-fire mr-1"></i> 1. サバイバル</div>
+                    さひろちゃんが作る料理より誤差が小さければ連勝！負けた時点で終了のサバイバル。
+                </div>
+                <div class="bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
+                    <div class="font-bold text-indigo-600 mb-1"><i class="fa-solid fa-bowl-food mr-1"></i> 2. かくし味(闇鍋)</div>
+                    時々さひろちゃんが謎の食材を勝手に投入!?中身がわからないまま調理してね。
+                </div>
+                <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                    <div class="font-bold text-amber-600 mb-1"><i class="fa-solid fa-toolbox mr-1"></i> 3. 道具の活用</div>
+                    上手に料理を作ると便利な道具がもらえるよ。ここぞという時に使おう！
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-white font-black text-xl rounded-2xl shadow-lg shadow-pink-200/50 transform active:scale-95 transition-all">
+                    <i class="fa-solid fa-utensils mr-2"></i> 晩餐会を始めるよ♪
+                </button>
+                <p class="text-[10px] text-slate-400">
+                    ※音が流れます。音量に注意して遊んでね。このゲームはファンメイド作品です。
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white/80 border-b border-pink-100 backdrop-blur-md px-4 py-2 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-gradient-to-br from-pink-300 to-purple-300 p-2 rounded-xl text-white shadow-inner">
+                    <i class="fa-solid fa-music text-base"></i>
+                </div>
+                <div>
+                    <h2 class="title-font text-base md:text-lg text-purple-600 tracking-wide leading-tight">おねだりさひろの晩餐会</h2>
+                    <p class="text-[8px] text-slate-400">Endless Survival Mode</p>
+                </div>
+            </div>
+            
+            <!-- Game Status / Round indicator -->
+            <div class="flex items-center gap-2 md:gap-3 bg-pink-50/50 px-3 py-1 rounded-xl border border-pink-100">
+                <div class="text-center flex flex-col justify-center">
+                    <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wider">連勝記録</div>
+                    <div id="streak-indicator" class="text-xs md:text-sm font-black text-pink-500"><i class="fa-solid fa-fire mr-0.5 md:mr-1"></i><span id="streak-count">0</span> 勝</div>
+                </div>
+                <div class="h-5 w-px bg-pink-200"></div>
+                <!-- Current Difficulty Badge -->
+                <div class="text-center flex flex-col justify-center">
+                    <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wider">難易度</div>
+                    <div id="difficulty-badge" class="text-[9px] md:text-xs font-black px-1.5 py-0.5 rounded-md mt-0.5 bg-green-100 text-green-700 border border-green-200">EASY</div>
+                </div>
+                <div class="h-5 w-px bg-pink-200"></div>
+                <div class="text-center flex flex-col justify-center">
+                    <div class="text-[8px] text-slate-400 font-bold uppercase tracking-wider">総得点</div>
+                    <div id="score-indicator" class="text-xs font-black text-slate-700 mt-0.5">0 pt</div>
+                </div>
+            </div>
+
+            <!-- Volume and Help controls -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="toggleMute()" id="mute-btn" class="p-1.5 bg-pink-50 hover:bg-pink-100 rounded-xl border border-pink-100 text-pink-500 transition-colors" title="音量のON/OFF">
+                    <i class="fa-solid fa-volume-high text-xs" id="mute-icon"></i>
+                </button>
+                <button onclick="showHelpModal()" class="p-1.5 bg-pink-50 hover:bg-pink-100 rounded-xl border border-pink-100 text-pink-500 transition-colors" title="遊び方">
+                    <i class="fa-solid fa-circle-question text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-2 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-auto">
+        
+        <!-- Left Column: Sahiro Avatar and Request Dialog -->
+        <section class="lg:col-span-5 flex flex-col justify-between gap-3 bg-white/60 p-4 rounded-3xl border border-pink-100/50 backdrop-blur-sm shadow-md">
+            <!-- Character Header -->
+            <div class="flex justify-between items-center bg-pink-50/40 p-2 rounded-2xl border border-pink-100/30">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-pink-400 rounded-full animate-ping"></span>
+                    <span class="font-black text-slate-700 text-xs">羽澄さひろ <span class="text-[9px] text-pink-500 border border-pink-200 px-1.5 py-0.5 rounded ml-1 bg-pink-50">食べるのが大好き</span></span>
+                </div>
+                <span id="sahiro-status-tag" class="text-[9px] font-bold text-purple-500 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100 transition-colors">おねだり中...</span>
+            </div>
+
+            <!-- Avatar Area with Forest Restaurant Background -->
+            <div class="relative flex items-center justify-center my-1.5 h-48 rounded-3xl overflow-hidden bg-gradient-to-b from-emerald-50 to-orange-50/40 border border-pink-100/50 shadow-inner">
+                <!-- Distant Trees (Blurry circles) -->
+                <div class="absolute -top-10 -left-6 w-40 h-40 bg-emerald-200/40 rounded-full blur-2xl -z-10"></div>
+                <div class="absolute top-0 -right-8 w-48 h-48 bg-teal-100/50 rounded-full blur-2xl -z-10"></div>
+                <div class="absolute -top-12 inset-x-1/4 w-32 h-32 bg-green-200/30 rounded-full blur-xl -z-10"></div>
+                
+                <!-- Restaurant Garland & Counter SVG Background -->
+                <svg class="absolute inset-0 w-full h-full -z-10" viewBox="0 0 400 256" preserveAspectRatio="none">
+                    <!-- Garland Strings -->
+                    <path d="M -20,20 Q 100,60 200,20 T 420,20" fill="none" stroke="#fbcbc3" stroke-width="2" stroke-dasharray="6,4" />
+                    <!-- Flags -->
+                    <polygon points="70,43 60,70 80,70" fill="#ffa6c4" opacity="0.8"/>
+                    <polygon points="130,30 120,55 140,55" fill="#99f6e4" opacity="0.8"/>
+                    <polygon points="190,20 180,45 200,45" fill="#fef08a" opacity="0.8"/>
+                    <polygon points="250,30 240,55 260,55" fill="#ffa6c4" opacity="0.8"/>
+                    <polygon points="310,43 300,70 320,70" fill="#99f6e4" opacity="0.8"/>
+                    
+                    <!-- Hanging Lamp (Center) -->
+                    <rect x="198" y="0" width="4" height="35" fill="#cbd5e1" />
+                    <path d="M 185,35 L 215,35 L 225,50 L 175,50 Z" fill="#fef08a" opacity="0.95"/>
+                    <circle cx="200" cy="50" r="5" fill="#fef08a" />
+                    <circle cx="200" cy="55" r="25" fill="#fef08a" opacity="0.4" filter="blur(4px)"/>
+
+                    <!-- Wood Counter Bottom -->
+                    <rect x="0" y="210" width="400" height="46" fill="#f5ebe0" />
+                    <rect x="0" y="210" width="400" height="8" fill="#e3d5ca" />
+                    <rect x="0" y="218" width="400" height="2" fill="#d5bdaf" />
+                </svg>
+
+                <!-- Original soft glow effect -->
+                <div class="absolute inset-0 bg-gradient-to-b from-pink-200/10 to-transparent rounded-full filter blur-xl -z-10 animate-pulse"></div>
+                
+                <!-- SVG Avatar -->
+                <svg id="sahiro-avatar" class="w-44 h-44 superhero-avatar sahiro-float" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Gradient hair matching white/pastel silver styling -->
+                        <linearGradient id="hair-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f5f5f5" />
+                            <stop offset="50%" stop-color="#faf8fc" />
+                            <stop offset="100%" stop-color="#f0ecf6" />
+                        </linearGradient>
+                        <linearGradient id="pink-streak" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffd5e1" />
+                            <stop offset="100%" stop-color="#ffa6c4" />
+                        </linearGradient>
+                        <linearGradient id="mint-streak" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ccfbf1" />
+                            <stop offset="100%" stop-color="#99f6e4" />
+                        </linearGradient>
+                        <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                            <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#8c7880" flood-opacity="0.15" />
+                        </filter>
+                    </defs>
+
+                    <!-- Base Hair to cover head gaps -->
+                    <circle cx="100" cy="85" r="53" fill="url(#hair-grad)" />
+
+                    <!-- Back Hair -->
+                    <path d="M 45,90 C 25,120 25,165 40,185 C 60,185 70,170 65,130 Z" fill="url(#hair-grad)" />
+                    <path d="M 155,90 C 175,120 175,165 160,185 C 140,185 130,170 135,130 Z" fill="url(#hair-grad)" />
+                    <path d="M 38,130 C 28,150 28,175 42,185 C 44,180 40,150 42,130 Z" fill="url(#pink-streak)" />
+                    <path d="M 162,130 C 172,150 172,175 158,185 C 156,180 160,150 158,130 Z" fill="url(#mint-streak)" />
+
+                    <!-- Ears -->
+                    <circle cx="58" cy="100" r="9" fill="#fff0eb" />
+                    <path d="M 58,95 C 55,95 53,99 55,103 C 57,105 59,103 58,100" fill="#fbcbc3" />
+                    <circle cx="142" cy="100" r="9" fill="#fff0eb" />
+                    <path d="M 142,95 C 145,95 147,99 145,103 C 143,105 141,103 142,100" fill="#fbcbc3" />
+
+                    <!-- Earrings -->
+                    <!-- Left -->
+                    <path d="M 57,106 Q 54,103 51,106 Q 54,109 57,106" fill="#828c94" />
+                    <path d="M 57,106 Q 60,103 63,106 Q 60,109 57,106" fill="#828c94" />
+                    <circle cx="57" cy="106" r="1.5" fill="#fbcbc3" />
+                    <path d="M 55,108 L 59,108 L 61,114 L 53,114 Z" fill="#ffa6c4" />
+                    <!-- Right -->
+                    <path d="M 143,106 Q 140,103 137,106 Q 140,109 143,106" fill="#828c94" />
+                    <path d="M 143,106 Q 146,103 149,106 Q 146,109 143,106" fill="#828c94" />
+                    <circle cx="143" cy="106" r="1.5" fill="#fbcbc3" />
+                    <path d="M 141,108 L 145,108 L 147,114 L 139,114 Z" fill="#ffa6c4" />
+
+                    <!-- Head Base & Blush -->
+                    <path d="M 90,122 L 90,135 L 110,135 L 110,122 Z" fill="#fff0eb" />
+                    <circle cx="100" cy="100" r="44" fill="#fff0eb" />
+                    <ellipse cx="71" cy="112" rx="9" ry="4.5" fill="#ffa6c4" opacity="0.4" />
+                    <ellipse cx="129" cy="112" rx="9" ry="4.5" fill="#ffa6c4" opacity="0.4" />
+
+                    <!-- Bun -->
+                    <g transform="translate(5, 0)">
+                        <ellipse cx="44" cy="80" rx="14" ry="12" fill="url(#hair-grad)" stroke="#828c94" stroke-width="0.5" />
+                        <path d="M 33,80 C 33,74 44,72 44,80" fill="none" stroke="url(#mint-streak)" stroke-width="3" />
+                        <path d="M 40,70 C 30,60 25,80 40,82" fill="none" stroke="#828c94" stroke-width="1.5" />
+                        <path d="M 46,70 C 56,60 61,80 46,82" fill="none" stroke="#828c94" stroke-width="1.5" />
+                        <circle cx="43" cy="74" r="2" fill="#ffffff" />
+                    </g>
+
+                    <!-- Eyes -->
+                    <g id="sahiro-eyes" filter="url(#soft-shadow)">
+                        <path d="M 64,101 C 69,104 74,104 79,101" stroke="#52484c" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                        <path d="M 62,100 L 60,103" stroke="#52484c" stroke-width="3" stroke-linecap="round" />
+                        <path d="M 121,101 C 126,104 131,104 136,101" stroke="#52484c" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                        <path d="M 138,100 L 140,103" stroke="#52484c" stroke-width="3" stroke-linecap="round" />
+                    </g>
+                    <!-- Alternate Eyes for Dizzy/Shock -->
+                    <g id="sahiro-eyes-dizzy" class="hidden" filter="url(#soft-shadow)">
+                        <path d="M 64,101 Q 71.5,95 79,101 Q 71.5,107 64,101" stroke="#52484c" stroke-width="2.5" fill="none" />
+                        <path d="M 121,101 Q 128.5,95 136,101 Q 128.5,107 121,101" stroke="#52484c" stroke-width="2.5" fill="none" />
+                    </g>
+                    <!-- Alternate Eyes for Mischievous (Yaminabe) -->
+                    <g id="sahiro-eyes-wink" class="hidden" filter="url(#soft-shadow)">
+                        <path d="M 64,101 C 69,104 74,104 79,101" stroke="#52484c" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                        <path d="M 121,98 Q 128.5,93 136,98" stroke="#52484c" stroke-width="3" fill="none" />
+                        <circle cx="128.5" cy="100" r="2.5" fill="#52484c" />
+                    </g>
+
+                    <!-- Eyebrows -->
+                    <path d="M 65,89 Q 72,86 78,90" stroke="#82777c" stroke-width="2" stroke-linecap="round" fill="none" />
+                    <path d="M 122,90 Q 128,86 135,89" stroke="#82777c" stroke-width="2" stroke-linecap="round" fill="none" />
+
+                    <!-- Mouth -->
+                    <g id="sahiro-mouth">
+                        <path d="M 91,113 Q 100,126 109,113 Z" fill="#e27e85" stroke="#52484c" stroke-width="1.5" />
+                    </g>
+                    <g id="sahiro-mouth-shock" class="hidden">
+                        <path d="M 95,116 Q 100,111 105,116 Q 100,120 95,116" stroke="#52484c" stroke-width="2.5" fill="none" />
+                    </g>
+
+                    <!-- Bangs (前髪) -->
+                    <path d="M 52,82 C 65,40 135,40 148,82 C 138,74 125,76 120,79 C 110,72 90,72 80,79 C 75,76 65,74 52,82 Z" fill="url(#hair-grad)" />
+                    <path d="M 65,78 Q 60,97 56,117 C 60,112 65,102 66,87 Z" fill="url(#pink-streak)" />
+                    <path d="M 135,78 Q 140,97 144,117 C 140,112 135,102 134,87 Z" fill="url(#mint-streak)" />
+                    <!-- サイドの髪 -->
+                    <path d="M 53,82 C 49,107 51,132 46,152 C 51,147 54,122 54,97 Z" fill="url(#hair-grad)" />
+                    <path d="M 147,82 C 151,107 149,132 154,152 C 149,147 146,122 146,97 Z" fill="url(#hair-grad)" />
+
+                    <!-- Hairpin & Flowers -->
+                    <rect x="135" y="74" width="12" height="2.5" rx="1" fill="#828c94" transform="rotate(-15, 135, 74)" />
+                    <g transform="translate(36, 68) scale(0.7)">
+                        <circle cx="10" cy="10" r="8" fill="#ffffff" />
+                        <circle cx="10" cy="10" r="1.5" fill="#dcdcdc" />
+                    </g>
+                    <!-- 中央の花の髪飾り -->
+                    <g transform="translate(95, 48) scale(0.6)">
+                        <circle cx="10" cy="10" r="8" fill="#ffffff" />
+                        <circle cx="10" cy="10" r="1.5" fill="#dcdcdc" />
+                    </g>
+                    <!-- 左側の花の髪飾り -->
+                    <g transform="translate(58, 86) scale(0.5)">
+                        <circle cx="10" cy="10" r="8" fill="#ffffff" />
+                        <circle cx="10" cy="10" r="1.5" fill="#dcdcdc" />
+                    </g>
+
+                    <!-- Outfit -->
+                    <path d="M 75,135 Q 60,150 56,180 L 144,180 Q 140,150 125,135 Z" fill="#99a3a8" />
+                    <path d="M 72,135 L 100,160 L 128,135 Z" fill="#ffffff" />
+                    <path d="M 78,135 L 100,154 L 122,135" fill="none" stroke="#828c94" stroke-width="1.5" />
+                    <circle cx="100" cy="143" r="3.5" fill="#ffa6c4" />
+                    <path d="M 100,143 L 94,152 L 106,152 Z" fill="#ffa6c4" />
+                    <path d="M 76,135 Q 100,144 124,135 L 120,131 Q 100,136 80,131 Z" fill="#fff0eb" />
+                </svg>
+
+                <!-- Floating reaction bubble -->
+                <div id="bubble-reaction" class="absolute top-2 right-2 md:right-8 bg-pink-100 text-pink-600 font-black text-xs px-3 py-1.5 rounded-2xl shadow-lg border border-pink-200 scale-0 transition-transform duration-300 z-10 whitespace-nowrap">
+                    おいし〜い！✨
+                </div>
+            </div>
+
+            <!-- Speech Dialogue Bubble -->
+            <div class="relative bg-pink-50/70 p-3 rounded-2xl border border-pink-100 text-slate-700 min-h-[70px] flex items-center shadow-sm">
+                <div class="absolute -top-2.5 left-10 w-0 h-0 border-x-6 border-x-transparent border-b-[10px] border-b-pink-50/70"></div>
+                <p id="dialogue-box" class="text-xs font-semibold leading-relaxed">
+                    「いらっしゃい！今日はわたしの美味しいご飯、作ってくれるんだよね？すっごく楽しみにしてるよ！」
+                </p>
+            </div>
+        </section>
+
+        <!-- Right Column: Card Playing / Cooking Area -->
+        <section class="lg:col-span-7 flex flex-col justify-start gap-3">
+            
+            <!-- Target "おねだり" (Request Goal Parameters) -->
+            <div class="bg-gradient-to-r from-pink-50 to-indigo-50/60 p-4 rounded-3xl border border-pink-200/40 shadow-sm pulse-target">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black uppercase tracking-wider text-pink-600">
+                        <i class="fa-solid fa-bell mr-1 animate-bounce"></i> 今日のおねだり
+                    </span>
+                    <span class="text-[10px] text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100/60 font-semibold">
+                        合計値に近いほど高評価！
+                    </span>
+                </div>
+
+                <!-- Parameters breakdown -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-white/90 border border-pink-100 p-2 rounded-2xl text-center shadow-sm">
+                        <div class="text-pink-500 font-black text-[11px] mb-0.5">
+                            <i class="fa-solid fa-candy-cane mr-1"></i> 甘味
+                        </div>
+                        <div id="target-sweet" class="text-xl font-black text-slate-800">?</div>
+                    </div>
+                    <div class="bg-white/90 border border-orange-100 p-2 rounded-2xl text-center shadow-sm">
+                        <div class="text-orange-500 font-black text-[11px] mb-0.5">
+                            <i class="fa-solid fa-pepper-hot mr-1"></i> 辛味
+                        </div>
+                        <div id="target-spicy" class="text-xl font-black text-slate-800">?</div>
+                    </div>
+                    <div class="bg-white/90 border border-purple-100 p-2 rounded-2xl text-center shadow-sm">
+                        <div class="text-purple-500 font-black text-[11px] mb-0.5">
+                            <i class="fa-solid fa-ghost mr-1"></i> 珍味
+                        </div>
+                        <div id="target-weird" class="text-xl font-black text-slate-800">?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Items Info Panel (Hidden if no items active) -->
+            <div id="active-effects-panel" class="hidden bg-amber-50/80 border border-amber-200 p-2 rounded-2xl text-amber-700 text-xs font-bold shadow-sm flex items-center justify-between">
+                <span><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 道具の効果が発動中！</span>
+                <span id="active-effects-desc" class="text-[10px] bg-white/70 px-2 py-1 rounded-lg border border-amber-100"></span>
+            </div>
+
+            <!-- The Cooking Pot / Preparation slots -->
+            <div class="bg-white/50 border-2 border-dashed border-pink-200 p-4 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-[140px]">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-black text-slate-600">
+                        <i class="fa-solid fa-fire-burner mr-1 text-pink-400"></i> 調理なべ (最大3つ)
+                    </span>
+                    <button onclick="clearSelectedCards()" class="text-[10px] text-slate-500 hover:text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-lg transition-colors font-bold">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> なべを空にする
+                    </button>
+                </div>
+
+                <!-- Pot Slots preview -->
+                <div class="grid grid-cols-3 gap-2 my-1 flex-grow" id="cooking-slots">
+                    <!-- Slots will be populated by JS -->
+                </div>
+
+                <!-- Parameter Sum preview -->
+                <div class="mt-2 pt-2 border-t border-pink-100 flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex gap-3 text-xs font-bold">
+                        <span class="text-pink-500">甘味: <span id="current-sweet">0</span></span>
+                        <span class="text-orange-500">辛味: <span id="current-spicy">0</span></span>
+                        <span class="text-purple-500">珍味: <span id="current-weird">0</span></span>
+                    </div>
+                    <button id="serve-btn" onclick="serveDish()" class="bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-white font-black text-xs px-4 py-1.5 rounded-xl transition-all shadow-md active:scale-95">
+                        美味しくなぁれ♪実食！
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tool Inventory (Moved here from footer) -->
+            <div class="bg-white/60 p-4 rounded-3xl border border-pink-100/50 shadow-sm">
+                <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-xs font-black text-amber-600">
+                        <i class="fa-solid fa-toolbox mr-1"></i> あなたの道具箱 (最大5つ)
+                    </span>
+                    <span class="text-[9px] text-slate-400">タップして道具を使う</span>
+                </div>
+                <div class="flex gap-2 h-[55px] overflow-x-auto" id="inventory-container">
+                    <!-- Empty slots placeholder -->
+                    <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                    <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                    <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                    <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                    <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Lower Area: Player Hand Only -->
+    <footer class="bg-white/90 border-t border-pink-100 pb-3 pt-2 px-4 backdrop-blur-md shadow-inner">
+        <div class="max-w-6xl mx-auto">
+            <!-- Player Hand Area (Food only) -->
+            <div>
+                <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-xs font-black text-slate-600">
+                        <i class="fa-solid fa-leaf mr-1 text-emerald-500"></i> 食材カード (選んでなべに入れる)
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="player-hand-container">
+                    <!-- Cards will be injected here dynamically by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help Instructions Modal -->
+    <div id="help-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden p-4">
+        <div class="bg-white border border-pink-200 max-w-lg w-full p-6 rounded-3xl text-left shadow-2xl text-slate-800">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="title-font text-2xl text-purple-600"><i class="fa-solid fa-book-open mr-2"></i> サバイバルルール</h3>
+                <button onclick="closeHelpModal()" class="text-slate-400 hover:text-pink-500 transition-colors"><i class="fa-solid fa-circle-xmark text-2xl"></i></button>
+            </div>
+            <div class="text-xs md:text-sm space-y-4 text-slate-600 overflow-y-auto max-h-[60vh] pr-2 text-justify">
+                <div>
+                    <p class="font-bold text-pink-600 text-base">🍽️ さひろちゃんのおねだりを満たそう！</p>
+                    <p class="mt-1">手札から食材を選んで、さひろちゃんが求める「甘・辛・珍」の合計値に近づくように料理を作ります。</p>
+                </div>
+                
+                <div>
+                    <p class="font-bold text-red-500">🔥 負けたら終わりのサバイバル</p>
+                    <p class="mt-1">さひろちゃんが作る料理よりも、あなたの料理の「誤差」が小さければ勝利（連勝）！<b>さひろちゃんの誤差より大きくなった時点で即ゲームオーバー</b>です。</p>
+                </div>
+
+                <div>
+                    <p class="font-bold text-purple-600">🍲 さひろちゃん特製のかくし味（闇鍋）</p>
+                    <p class="mt-1">ラウンド開始時、時々さひろちゃんが勝手に<b>「中身のわからない食材」</b>をなべに投入してしまいます。残りの枠でうまくバランスをとりましょう。</p>
+                </div>
+
+                <div>
+                    <p class="font-bold text-amber-500 text-base border-b border-amber-200 pb-1">🥄 お助けアイテム（全8種）</p>
+                    <p class="mt-1 mb-2">誤差を縮めて目標に近づけることで、さひろちゃんから便利な道具がもらえます。最大所持数は5つです。</p>
+                    
+                    <ul class="space-y-2 text-xs bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+                        <li>
+                            <strong class="text-pink-700">🫙 奇跡のお砂糖：</strong>
+                            おねだり調合を甘味リクエストの数値で【完全固定】します。
+                        </li>
+                        <li>
+                            <strong class="text-red-700">🌶️ マジカルスパイス：</strong>
+                            おねだり調合を辛味リクエストの数値で【完全固定】します。
+                        </li>
+                        <li>
+                            <strong class="text-teal-700">🥬 珍妙な野菜：</strong>
+                            おねだり調合を珍味リクエストの数値で【完全固定】します。
+                        </li>
+                        <li>
+                            <strong class="text-emerald-700">🧴 手作りマヨネーズ：</strong>
+                            なべに投入された「かくし味（闇鍋）」を強制的に取り除き、なべを空にします。
+                        </li>
+                        <li>
+                            <strong class="text-cyan-700">🔍 森の虫眼鏡：</strong>
+                            かくし味（闇鍋）の正体と数値を完全に暴きます。
+                        </li>
+                        <li>
+                            <strong class="text-blue-700">📖 秘密のレシピ帳：</strong>
+                            手札をすべて捨て、新しく 5 枚引き直します。
+                        </li>
+                        <li>
+                            <strong class="text-violet-700">🔔 おねだりチェンジャー：</strong>
+                            さひろちゃんのおねだりリクエストの目標値を再抽選します。
+                        </li>
+                        <li>
+                            <strong class="text-yellow-800">🥢 黄金のトング✨：</strong>
+                            勝利時にもらえる道具が1個増加します（高得点なら最大2個獲得のチャンス）。
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Credits & Copyright / 二次創作に関する表記 -->
+                <div class="mt-6 pt-4 border-t border-pink-200 text-[10px] text-slate-400 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <p class="font-bold text-slate-500 text-[11px] mb-1"><i class="fa-solid fa-copyright mr-1"></i> クレジット / 権利表記</p>
+                    <p>・キャラクター：羽澄さひろ（Sony Music VEE所属）</p>
+                    <p>・音声・BGM生成エンジン：Tone.js (HTML5 Web Audio API)</p>
+                    <p>・アイコン：FontAwesome / Phosphor Icons</p>
+                    <p>・フレームワーク・スタイル：Tailwind CSS</p>
+                    <p class="mt-2 text-[9px] leading-relaxed italic text-slate-500">※本ゲームは個人がAIで制作した非公式ファンメイド作品です。</p>
+                </div>
+            </div>
+            <button onclick="closeHelpModal()" class="w-full mt-6 py-3 bg-gradient-to-r from-pink-400 to-purple-400 text-white font-bold rounded-xl transition-all">
+                わかったよ♪
+            </button>
+        </div>
+    </div>
+
+    <!-- Cooking Result Overlay Modal -->
+    <div id="result-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm hidden p-4">
+        <div class="bg-white border border-pink-200 max-w-xl w-full p-8 rounded-3xl text-center shadow-2xl relative overflow-hidden text-slate-800">
+            <h3 class="title-font text-3xl text-purple-600 mb-2" id="round-result-title">実食の結果！</h3>
+            <p class="text-xs text-slate-400 mb-6" id="round-result-desc">手作り料理の出来栄えはいかに…?</p>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <!-- Player score/dish -->
+                <div class="bg-pink-50/30 p-4 rounded-2xl border border-pink-100">
+                    <div class="font-bold text-pink-600 text-sm mb-1">あなたのお料理</div>
+                    <div class="text-xs text-slate-500" id="player-dish-name">特製の手料理</div>
+                    <div class="flex justify-center gap-2 mt-2 text-xs font-bold">
+                        <span class="text-pink-500">甘:<span id="res-p-sweet">0</span></span>
+                        <span class="text-orange-500">辛:<span id="res-p-spicy">0</span></span>
+                        <span class="text-purple-500">珍:<span id="res-p-weird">0</span></span>
+                    </div>
+                    <div class="mt-3 text-xs text-purple-500 bg-white p-1 rounded border border-purple-100">
+                        目標との誤差: <span id="res-p-diff" class="font-black text-base text-pink-600">0</span>
+                    </div>
+                </div>
+
+                <!-- Opponent (Sahiro CPU) score/dish -->
+                <div class="bg-indigo-50/30 p-4 rounded-2xl border border-indigo-100">
+                    <div class="font-bold text-indigo-600 text-sm mb-1">さひろちゃんのお料理</div>
+                    <div class="text-xs text-slate-500" id="sahiro-dish-name">森の気まぐれおやつ</div>
+                    <div class="flex justify-center gap-2 mt-2 text-xs font-bold">
+                        <span class="text-pink-500">甘:<span id="res-s-sweet">0</span></span>
+                        <span class="text-orange-500">辛:<span id="res-s-spicy">0</span></span>
+                        <span class="text-purple-500">珍:<span id="res-s-weird">0</span></span>
+                    </div>
+                    <div class="mt-3 text-xs text-purple-500 bg-white p-1 rounded border border-purple-100">
+                        目標との誤差: <span id="res-s-diff" class="font-black text-base">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Drop Notification -->
+            <div id="tool-drop-alert" class="hidden bg-gradient-to-r from-amber-100 to-yellow-100 p-3 rounded-xl border border-amber-300 mb-4 transform animate-bounce">
+                <span class="text-xs font-black text-amber-700"><i class="fa-solid fa-gift mr-1"></i> さひろちゃんから「<span id="dropped-tool-name"></span>」をもらった！</span>
+            </div>
+
+            <div class="bg-purple-50/50 p-4 rounded-2xl border border-purple-100 mb-6">
+                <p id="round-winner-text" class="text-lg font-black text-slate-700 mb-2">勝敗は...？</p>
+                <p id="round-critic-text" class="text-xs text-slate-600 italic leading-relaxed">
+                    「おいし〜い！やっぱりあなたの作ったおやつは最高だね！」
+                </p>
+            </div>
+
+            <button id="next-round-btn" onclick="nextRound()" class="w-full py-3.5 bg-gradient-to-r from-pink-400 to-purple-400 text-white font-black text-lg rounded-xl transition-all shadow-md active:scale-95">
+                次の勝負へ！ (連勝継続)
+            </button>
+        </div>
+    </div>
+
+    <!-- Final Score / Game Over Overlay Modal -->
+    <div id="game-over-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white border border-pink-200 max-w-lg w-full p-8 rounded-3xl text-center shadow-2xl relative text-slate-800">
+            <div class="mb-2">
+                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full border border-slate-300">
+                    <i class="fa-solid fa-flag-checkered mr-1"></i> サバイバル終了
+                </span>
+            </div>
+            <h2 class="title-font text-3xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 mb-2">
+                ゲームオーバー！
+            </h2>
+            <p class="text-xs text-slate-400 mb-6">さひろちゃんの舌を満足させられなかった…</p>
+
+            <!-- Final result scoreboard -->
+            <div class="bg-pink-50/30 border border-pink-100 p-6 rounded-2xl mb-6">
+                <div class="text-xs text-slate-500 mb-1">最終記録</div>
+                <div class="flex justify-center items-end gap-2">
+                    <div id="final-streak-score" class="text-5xl font-black text-pink-500">0</div>
+                    <div class="text-xl font-bold text-pink-400 pb-1">連勝</div>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">累計獲得ポイント: <span id="final-total-points">0</span> pt</div>
+
+                <!-- Final evaluation title -->
+                <div class="mt-6 pt-4 border-t border-pink-100">
+                    <span class="text-[10px] text-slate-400">あなたの称号</span>
+                    <h3 id="final-title-text" class="text-lg font-black text-purple-600 mt-1">「見習いコック」</h3>
+                </div>
+            </div>
+
+            <!-- Ending Message from Sahiro -->
+            <div class="bg-purple-50/50 border border-purple-100 p-4 rounded-xl mb-6 text-xs text-slate-600 italic leading-relaxed">
+                <p id="final-comment-text">
+                    「もうお腹いっぱい！たくさん美味しいご飯を作ってくれてありがとう！また明日もよろしくね？」
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="shareResult()" class="w-full py-3 bg-sky-400 hover:bg-sky-300 text-white font-black text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-x-twitter"></i> 記録をSNSでポストする
+                </button>
+                <button onclick="resetGame()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm rounded-xl transition-all">
+                    最初から挑戦する♪
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GAME SOUNDS ENGINE (Tone.js) ---
+        let bgmPlayer = null;
+        let isMuted = false;
+        let soundSynth = null;
+
+        function initAudio() {
+            try {
+                soundSynth = new Tone.PolySynth(Tone.Synth).toDestination();
+                soundSynth.volume.value = -14;
+
+                const loopDuration = "4m";
+                bgmPlayer = new Tone.Sequence((time, note) => {
+                    soundSynth.triggerAttackRelease(note, "8n", time);
+                }, [
+                    "C4", "G4", "C5", "E5", "D5", "B4", "G4", "D5",
+                    "F4", "C5", "F5", "A5", "G5", "E5", "C5", "G5",
+                    "A4", "E5", "A5", "C6", "G5", "D5", "B4", "G5",
+                    "F4", "C5", "F5", "A5", "G5", "F5", "E5", "D5"
+                ], "8n");
+
+                Tone.Transport.bpm.value = 110;
+                Tone.Transport.start();
+            } catch (e) {
+                console.log("Audio context auto-start was blocked:", e);
+            }
+        }
+
+        function playSfx(type) {
+            if (isMuted || !soundSynth) return;
+            try {
+                const now = Tone.now();
+                if (type === 'click') soundSynth.triggerAttackRelease("C5", "16n", now);
+                else if (type === 'select') soundSynth.triggerAttackRelease("G5", "16n", now);
+                else if (type === 'success') soundSynth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n", now);
+                else if (type === 'fail') soundSynth.triggerAttackRelease(["C4", "Eb4", "G4"], "2n", now);
+                else if (type === 'shuffle') {
+                    soundSynth.triggerAttackRelease("E4", "16n", now);
+                    soundSynth.triggerAttackRelease("G4", "16n", now + 0.05);
+                }
+                else if (type === 'yaminabe') {
+                    soundSynth.triggerAttackRelease(["D4", "Ab4", "D5"], "4n", now);
+                }
+                else if (type === 'item') {
+                    soundSynth.triggerAttackRelease(["G5", "B5", "D6"], "8n", now);
+                }
+            } catch (err) {}
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const muteIcon = document.getElementById("mute-icon");
+            if (isMuted) {
+                muteIcon.className = "fa-solid fa-volume-xmark";
+                if (bgmPlayer) bgmPlayer.stop();
+            } else {
+                muteIcon.className = "fa-solid fa-volume-high";
+                if (bgmPlayer) bgmPlayer.start(0);
+                Tone.start();
+            }
+            playSfx('click');
+        }
+
+        // --- GAME CONFIGURATION & DB ---
+        // Food cards
+        const FOOD_DECK = [
+            { id: 1, name: "森のはちみつ", type: "food", sweet: 5, spicy: 0, weird: 2, desc: "とってもあまーい特選のハチミツ。", emoji: "🍯", color: "from-amber-100 to-amber-200 border-amber-200" },
+            { id: 2, name: "トガウラシ", type: "food", sweet: 0, spicy: 4, weird: 1, desc: "真っ刻なトガウラシ。刺激たっぷり。", emoji: "🌶️", color: "from-rose-100 to-rose-200 border-rose-200" },
+            { id: 3, name: "秘密の完熟くだもの", type: "food", sweet: 2, spicy: 0, weird: 5, desc: "強烈な香りだけど、食べるとフルーティー！", emoji: "🍈", color: "from-yellow-100 to-amber-200 border-amber-200" },
+            { id: 4, name: "森の木の実", type: "food", sweet: 3, spicy: 1, weird: 1, desc: "ほんのり上品な甘さ。", emoji: "🍒", color: "from-pink-100 to-pink-200 border-pink-200" },
+            { id: 5, name: "不思議なキノコ", type: "food", sweet: 1, spicy: 1, weird: 3, desc: "虹色にきらきら輝くキノコ。", emoji: "🍄", color: "from-purple-100 to-purple-200 border-purple-200" },
+            { id: 6, name: "森のお肉", type: "food", sweet: 1, spicy: 3, weird: 1, desc: "ジューシーでスタミナ満点！", emoji: "🥩", color: "from-orange-100 to-orange-200 border-orange-200" },
+            { id: 7, name: "あま〜いイチゴ", type: "food", sweet: 4, spicy: 1, weird: 0, desc: "真っ赤なイチゴ。見ているだけで幸せ。", emoji: "🍓", color: "from-red-100 to-red-200 border-red-200" },
+            { id: 8, name: "スパイスパウダー", type: "food", sweet: 1, spicy: 5, weird: 1, desc: "パンチの効いた自家製スパイス。", emoji: "🧂", color: "from-amber-50 to-orange-100 border-orange-100" },
+            { id: 9, name: "きらめく青い果実", type: "food", sweet: 0, spicy: 1, weird: 4, desc: "森の奥にだけ実る、青く澄んだ不思議なベリー。", emoji: "🫐", color: "from-sky-100 to-sky-200 border-sky-200" },
+            { id: 10, name: "虹色マカロン", type: "food", sweet: 3, spicy: 1, weird: 3, desc: "カラフルで可愛い特製マカロン。", emoji: "🧁", color: "from-indigo-100 to-pink-100 border-pink-200" }
+        ];
+
+        // Tool cards
+        const TOOL_DECK = [
+            { id: 102, name: "手作りマヨネーズ", type: "tool", effectType: "remove_yaminabe", value: 0, desc: "なべに投入された「かくし味（闇鍋）」を強制的に取り除き、空にする。", emoji: "🧴", color: "from-emerald-100 to-emerald-200 border-emerald-300 text-emerald-700" },
+            { id: 103, name: "奇跡のお砂糖", type: "tool", effectType: "fix_sweet", value: 0, desc: "甘味の数値がリクエストと同じ数値で完全に固定される。", emoji: "🫙", color: "from-pink-100 to-pink-200 border-pink-300 text-pink-700" },
+            { id: 104, name: "森の虫眼鏡", type: "tool", effectType: "reveal_yaminabe", value: 0, desc: "かくし味（闇鍋）の正体と数値を完全に暴く🔍", emoji: "🔍", color: "from-cyan-100 to-cyan-200 border-cyan-300 text-cyan-700" },
+            { id: 105, name: "秘密のレシピ帳", type: "tool", effectType: "redraw_hand", value: 0, desc: "現在の手札をすべて捨て、新しく5枚引き直す（マリガン）📖", emoji: "📖", color: "from-blue-100 to-blue-200 border-blue-300 text-blue-700" },
+            { id: 106, name: "おねだりチェンジャー", type: "tool", effectType: "reroll_target", value: 0, desc: "さひろの今ターンのリクエスト目標値を再抽選する🔔", emoji: "🔔", color: "from-violet-100 to-violet-200 border-violet-300 text-violet-700" },
+            { id: 107, name: "マジカルスパイス", type: "tool", effectType: "fix_spicy", value: 0, desc: "辛味の数値がリクエストと同じ数値で完全に固定される。", emoji: "🌶️", color: "from-red-100 to-red-200 border-red-300 text-red-700" },
+            { id: 108, name: "珍妙な野菜", type: "tool", effectType: "fix_weird", value: 0, desc: "珍味の数値がリクエストと同じ数値で完全に固定される。", emoji: "🥬", color: "from-teal-100 to-teal-200 border-teal-300 text-teal-700" },
+            { id: 109, name: "黄金のトング", type: "tool", effectType: "bonus_drop", value: 0, desc: "勝利時、もらえる道具が1個増える！高得点なら2個のチャンス✨", emoji: "🥢", color: "from-yellow-200 to-yellow-400 border-yellow-500 text-yellow-900" }
+        ];
+
+        // Natural Dialogues
+        const SAHIRO_DIALOGUES = {
+            start: "「いらっしゃい！今日はわたしの美味しいご飯、作ってくれるんだよね？すっごく楽しみにしてるよ！」",
+            requestSweet: [
+                "「う〜ん、今は甘いものが食べたい気分…！あまーいお菓子みたいなごはんを作ってほしいな！」",
+                "「あまあまな気分！食べるとほっぺが落ちちゃうくらい、幸せになる甘さがいいな！」"
+            ],
+            requestSpicy: [
+                "「から〜い食べ物で刺激がほしいな！歌う元気がわいてくるやつ、お願いね！」",
+                "「今日はちょっとスパイシーな晩餐にしたいな！ポカポカ元気になる料理、作ってくれる？」"
+            ],
+            requestWeird: [
+                "「ちょっと珍しい不思議な味が食べたいな…なんだかそんな気分なの！」",
+                "「ふふ、普通の料理じゃ物足りないかも！森の秘密が詰まったような珍しいお料理、楽しみにしてるね！」"
+            ],
+            requestBalance: [
+                "「バランスの良い美味しいお料理が食べたいな！あなたの腕前を見せてね？」"
+            ],
+            victoryRound: [
+                "「わぁ、おいしい！やっぱりあなたの作ったご飯は最高だね！大満足！」",
+                "「すごーい！これ、わたしの特別なお気に入りにしちゃうね！おかわり！」"
+            ],
+            defeatRound: [
+                "「う〜ん、美味しいけれど、今回はちょっとわたしの気分とは違ったかも…？」",
+                "「ちょっと味付けのバランスが難しかったかな？ごちそうでした！」"
+            ],
+            yam鍋発動: "「えいっ！さひろ特製のかくし味を入れちゃえ！何が入るかはお楽しみだよ♪」",
+            shacked: "「あ,あれ…？味が…う、うう〜ん、なんだか不思議な味になっちゃった…（目が回る）」",
+            gameOverSurvival: "「もうお腹いっぱい！たくさん美味しいご飯を作ってくれてありがとう！また明日もよろしくね？」"
+        };
+
+        // --- Game Logic & States ---
+        let winStreak = 0;
+        let totalPoints = 0;
+        
+        let targetSweet = 0;
+        let targetSpicy = 0;
+        let targetWeird = 0;
+
+        let playerHand = [];
+        let selectedCards = []; // max 3
+        let inventory = []; // max 5 tools
+        let activeEffects = []; // tools used in current round
+        
+        // Yaminabe
+        let isYaminabeActive = false;
+        let isYaminabeRevealed = false;
+        let yaminabeStats = { sweet: 0, spicy: 0, weird: 0 };
+        let sahiromYaminabeForced = false;
+
+        // --- STREAMING_CHUNK: Setting Difficulty Parameters... -->
+        function getDifficultyConfig(streak) {
+            if (streak <= 9) {
+                return {
+                    name: "EASY",
+                    badgeClass: "bg-green-100 text-green-700 border border-green-200",
+                    budgetMin: 5,
+                    budgetMax: 8,
+                    paramMin: 1,
+                    paramMax: 9,
+                    cpuMistakeChance: 0.30,
+                    yaminabeChance: 0.0,
+                    yaminabeMin: 1,
+                    yaminabeMax: 3,
+                    dropRates: { 3: 0.80, 2: 0.90, 1: 1.00, 0: 1.00 },
+                    minSDiff: 0
+                };
+            }
+            else if (streak <= 19) {
+                return {
+                    name: "NORMAL",
+                    badgeClass: "bg-yellow-100 text-yellow-700 border border-yellow-200",
+                    budgetMin: 7,
+                    budgetMax: 12,
+                    paramMin: 1,
+                    paramMax: 9,
+                    cpuMistakeChance: 0.25,
+                    yaminabeChance: 0.25,
+                    yaminabeMin: 2,
+                    yaminabeMax: 4,
+                    dropRates: { 3: 0.75, 2: 0.85, 1: 0.95, 0: 1.00 },
+                    minSDiff: 4
+                };
+            }
+            else if (streak <= 29) {
+                return {
+                    name: "HARD",
+                    badgeClass: "bg-orange-100 text-orange-700 border border-orange-200",
+                    budgetMin: 10,
+                    budgetMax: 15,
+                    paramMin: 2,
+                    paramMax: 9,
+                    cpuMistakeChance: 0.20,
+                    yaminabeChance: 0.33,
+                    yaminabeMin: 3,
+                    yaminabeMax: 6,
+                    dropRates: { 3: 0.70, 2: 0.80, 1: 0.90, 0: 1.00 },
+                    minSDiff: 3
+                };
+            }
+            else {
+                return {
+                    name: "VERY HARD",
+                    badgeClass: "bg-red-100 text-red-700 border border-red-200",
+                    budgetMin: 15,
+                    budgetMax: 19,
+                    paramMin: 2,
+                    paramMax: 12,
+                    cpuMistakeChance: 0.10,
+                    yaminabeChance: 0.40,
+                    yaminabeMin: 5,
+                    yaminabeMax: 8,
+                    dropRates: { 3: 0.65, 2: 0.75, 1: 0.85, 0: 1.00 },
+                    minSDiff: 2
+                };
+            }
+        }
+
+        function startGame() {
+            initAudio();
+            if (bgmPlayer && !isMuted) bgmPlayer.start(0);
+
+            document.getElementById("intro-screen").classList.add("hidden");
+            resetGameStates();
+            startNewRound();
+        }
+
+        function resetGameStates() {
+            winStreak = 0;
+            totalPoints = 0;
+            inventory = [];
+            updateTopBar();
+        }
+
+        function updateTopBar() {
+            document.getElementById("streak-count").textContent = winStreak;
+            document.getElementById("score-indicator").textContent = `${totalPoints} pt`;
+            
+            const config = getDifficultyConfig(winStreak);
+            const badge = document.getElementById("difficulty-badge");
+            badge.textContent = config.name;
+            badge.className = `text-[10px] md:text-xs font-black px-1.5 py-0.5 rounded-md mt-0.5 ${config.badgeClass}`;
+        }
+
+        // --- STREAMING_CHUNK: Setup New Round Logic... -->
+        function startNewRound() {
+            selectedCards = [];
+            activeEffects = [];
+            isYaminabeActive = false;
+            isYaminabeRevealed = false;
+            sahiromYaminabeForced = false;
+            document.getElementById("active-effects-panel").classList.add("hidden");
+            
+            updateCookingSlotsUI();
+            renderInventoryUI();
+            generateTargetParameters();
+            dealPlayerHand();
+
+            const config = getDifficultyConfig(winStreak);
+            let triggerYaminabe = false;
+
+            if (winStreak <= 9) {
+                if (winStreak === 4 || winStreak === 9) {
+                    triggerYaminabe = true;
+                }
+            } else {
+                if (Math.random() < config.yaminabeChance) {
+                    triggerYaminabe = true;
+                }
+            }
+
+            if (triggerYaminabe) {
+                activateYaminabe(config);
+            } else {
+                setNormalRequestDialogue();
+            }
+        }
+
+        function activateYaminabe(config) {
+            isYaminabeActive = true;
+            playSfx('yaminabe');
+            
+            const totalTarget = Math.floor(Math.random() * (config.yaminabeMax - config.yaminabeMin + 1)) + config.yaminabeMin;
+            
+            let rem = totalTarget;
+            let s = Math.floor(Math.random() * rem);
+            rem -= s;
+            let sp = Math.floor(Math.random() * rem);
+            rem -= sp;
+            let we = rem;
+
+            yaminabeStats.sweet = s;
+            yaminabeStats.spicy = sp;
+            yaminabeStats.weird = we;
+
+            selectedCards.push({
+                card: {
+                    id: "yaminabe", type: "yaminabe", name: "さひろのかくし味", emoji: "🍲",
+                    desc: "中身は見えない。どんな味がするんだろう？"
+                },
+                handIndex: -1
+            });
+
+            updateCookingSlotsUI();
+            
+            document.getElementById("dialogue-box").innerHTML = `<span class="text-purple-600 font-bold">【闇鍋イベント発生！】</span><br>${SAHIRO_DIALOGUES.yam鍋発動}`;
+            setSahiroExpression('wink');
+            document.getElementById("sahiro-status-tag").textContent = "イタズラ中♪";
+            document.getElementById("sahiro-status-tag").className = "text-[9px] font-bold text-amber-500 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200";
+        }
+
+        function setNormalRequestDialogue() {
+            let mainParam = "balance";
+            if (targetSweet >= targetSpicy && targetSweet >= targetWeird) mainParam = "sweet";
+            else if (targetSpicy >= targetSweet && targetSpicy >= targetWeird) mainParam = "spicy";
+            else if (targetWeird >= targetSweet && targetWeird >= targetSpicy) mainParam = "weird";
+
+            let speechList = SAHIRO_DIALOGUES.requestBalance;
+            if (mainParam === "sweet") speechList = SAHIRO_DIALOGUES.requestSweet;
+            if (mainParam === "spicy") speechList = SAHIRO_DIALOGUES.requestSpicy;
+            if (mainParam === "weird") speechList = SAHIRO_DIALOGUES.requestWeird;
+
+            const finalSpeech = speechList[Math.floor(Math.random() * speechList.length)];
+            typeDialogue(finalSpeech);
+            setSahiroExpression('normal');
+            document.getElementById("sahiro-status-tag").textContent = "おねだり中...";
+            document.getElementById("sahiro-status-tag").className = "text-[9px] font-bold text-purple-500 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100";
+        }
+
+        function generateTargetParameters(isReroll = false) {
+            const config = getDifficultyConfig(winStreak);
+            const budget = Math.floor(Math.random() * (config.budgetMax - config.budgetMin + 1)) + config.budgetMin;
+            
+            let minSw = config.paramMin;
+            let minSp = config.paramMin;
+            let minWe = config.paramMin;
+
+            if (isReroll && isYaminabeActive) {
+                minSw = Math.max(minSw, yaminabeStats.sweet);
+                minSp = Math.max(minSp, yaminabeStats.spicy);
+                minWe = Math.max(minWe, yaminabeStats.weird);
+            }
+
+            let actualBudget = Math.max(budget, minSw + minSp + minWe);
+
+            let valid = false;
+            let rSw = 0, rSp = 0, rWe = 0;
+            let attempts = 0;
+            
+            while (!valid && attempts < 2000) {
+                rSw = Math.floor(Math.random() * (actualBudget + 1));
+                rSp = Math.floor(Math.random() * (actualBudget - rSw + 1));
+                rWe = actualBudget - rSw - rSp;
+
+                if (rSw >= minSw && rSw <= config.paramMax &&
+                    rSp >= minSp && rSp <= config.paramMax &&
+                    rWe >= minWe && rWe <= config.paramMax) {
+                    valid = true;
+                }
+                attempts++;
+            }
+
+            if (!valid) {
+                rSw = minSw;
+                rSp = minSp;
+                rWe = actualBudget - minSw - minSp;
+            }
+
+            targetSweet = rSw;
+            targetSpicy = rSp;
+            targetWeird = rWe;
+
+            document.getElementById("target-sweet").textContent = targetSweet;
+            document.getElementById("target-spicy").textContent = targetSpicy;
+            document.getElementById("target-weird").textContent = targetWeird;
+        }
+
+        function dealPlayerHand() {
+            playSfx('shuffle');
+            playerHand = [];
+            
+            const tempDeck = [...FOOD_DECK];
+            for (let i = tempDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tempDeck[i], tempDeck[j]] = [tempDeck[j], tempDeck[i]];
+            }
+
+            for (let i = 0; i < 5; i++) {
+                playerHand.push(tempDeck[i]);
+            }
+            renderPlayerHandUI();
+        }
+
+        // --- STREAMING_CHUNK: Hand and Item Grid UI Renderers... -->
+        function renderPlayerHandUI() {
+            const container = document.getElementById("player-hand-container");
+            container.innerHTML = "";
+
+            playerHand.forEach((card, index) => {
+                const isSelected = selectedCards.some(sc => sc.handIndex === index);
+                
+                const cardHtml = `
+                    <div onclick="selectCard(${index})" class="card-perspective cursor-pointer">
+                        <div class="card-inner bg-gradient-to-b ${card.color} border-2 p-2 rounded-2xl h-full flex flex-col justify-between shadow-sm relative ${isSelected ? 'card-selected opacity-50' : ''}">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xl">${card.emoji}</span>
+                            </div>
+                            <div class="my-1 text-left">
+                                <h4 class="text-[10px] font-bold text-slate-800 truncate">${card.name}</h4>
+                            </div>
+                            <div class="grid grid-cols-3 gap-0.5 mt-auto text-[9px] font-black bg-white/60 p-1 rounded border border-pink-100/40 text-center">
+                                <span class="text-pink-500">甘${card.sweet}</span>
+                                <span class="text-orange-500">辛${card.spicy}</span>
+                                <span class="text-purple-500">珍${card.weird}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        function renderInventoryUI() {
+            const container = document.getElementById("inventory-container");
+            container.innerHTML = "";
+
+            for (let i = 0; i < 5; i++) {
+                if (inventory[i]) {
+                    const tool = inventory[i];
+                    container.innerHTML += `
+                        <div onclick="useTool(${i})" class="flex-1 min-w-[70px] max-w-[100px] bg-gradient-to-br ${tool.color} border-2 rounded-xl flex flex-col items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-transform active:scale-95 text-center p-1">
+                            <span class="text-lg">${tool.emoji}</span>
+                            <span class="text-[9px] font-bold truncate w-full px-1">${tool.name}</span>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML += `
+                        <div class="flex-1 min-w-[70px] max-w-[100px] bg-slate-50 border border-slate-200 border-dashed rounded-xl flex items-center justify-center text-slate-300 text-[10px]">からっぽ</div>
+                    `;
+                }
+            }
+        }
+
+        function selectCard(handIndex) {
+            playSfx('select');
+            const alreadySelectedIndex = selectedCards.findIndex(sc => sc.handIndex === handIndex);
+            
+            if (alreadySelectedIndex > -1) {
+                selectedCards.splice(alreadySelectedIndex, 1);
+            } else {
+                if (selectedCards.length < 3) {
+                    selectedCards.push({ card: playerHand[handIndex], handIndex: handIndex });
+                } else {
+                    showBubble("なべはいっぱいだよ！");
+                }
+            }
+            renderPlayerHandUI();
+            updateCookingSlotsUI();
+        }
+
+        // --- STREAMING_CHUNK: Processing Tool Action Effects... -->
+        function useTool(invIndex) {
+            playSfx('item');
+            const tool = inventory[invIndex];
+            
+            if (tool.effectType === "reveal_yaminabe") {
+                if (isYaminabeActive) {
+                    isYaminabeRevealed = true;
+                    sahiromYaminabeForced = true;
+                    showBubble("かくし味が見えた！🔍");
+                } else {
+                    showBubble("今は闇鍋がないよ！");
+                    return;
+                }
+            } else if (tool.effectType === "remove_yaminabe") {
+                if (isYaminabeActive) {
+                    isYaminabeActive = false;
+                    isYaminabeRevealed = false;
+                    sahiromYaminabeForced = false;
+                    selectedCards = selectedCards.filter(sc => sc.card.type !== "yaminabe");
+                    showBubble("かくし味を取り除いたよ！🧴");
+                } else {
+                    showBubble("かくし味が入ってないよ！");
+                    return;
+                }
+            } else if (tool.effectType === "redraw_hand") {
+                selectedCards = selectedCards.filter(sc => sc.card.type === "yaminabe");
+                dealPlayerHand();
+                showBubble("手札を引き直したよ！📖");
+            } else if (tool.effectType === "reroll_target") {
+                generateTargetParameters(true);
+                setNormalRequestDialogue();
+                showBubble("おねだりを変えたよ！🔔");
+            } else {
+                activeEffects.push(tool);
+                showBubble(`${tool.name}を使ったよ！`);
+            }
+            
+            inventory.splice(invIndex, 1);
+            
+            renderInventoryUI();
+            updateCookingSlotsUI();
+            
+            const battleEffects = activeEffects.filter(e => ["fix_sweet", "fix_spicy", "fix_weird", "bonus_drop"].includes(e.effectType));
+            const panel = document.getElementById("active-effects-panel");
+            const desc = document.getElementById("active-effects-desc");
+            if (battleEffects.length > 0) {
+                panel.classList.remove("hidden");
+                desc.textContent = battleEffects.map(t => t.name).join(" / ") + " 使用中";
+            } else {
+                panel.classList.add("hidden");
+            }
+        }
+
+        function clearSelectedCards() {
+            playSfx('click');
+            selectedCards = selectedCards.filter(sc => sc.card.type === "yaminabe");
+            renderPlayerHandUI();
+            updateCookingSlotsUI();
+        }
+
+        // --- STREAMING_CHUNK: Updating Parameter Value UI... -->
+        function updateCookingSlotsUI() {
+            const potContainer = document.getElementById("cooking-slots");
+            potContainer.innerHTML = "";
+
+            let sweetSum = 0;
+            let spicySum = 0;
+            let weirdSum = 0;
+
+            for (let i = 0; i < 3; i++) {
+                if (selectedCards[i]) {
+                    const sc = selectedCards[i].card;
+                    
+                    if (sc.type === "food") {
+                        sweetSum += sc.sweet;
+                        spicySum += sc.spicy;
+                        weirdSum += sc.weird;
+                        
+                        potContainer.insertAdjacentHTML('beforeend', `
+                            <div class="bg-gradient-to-br ${sc.color} border-2 rounded-2xl flex flex-col items-center justify-center p-1 text-center shadow-sm text-slate-800">
+                                <span class="text-xl">${sc.emoji}</span>
+                                <span class="font-bold truncate w-full mt-0.5 text-[9px]">${sc.name}</span>
+                                <span class="text-[8px] text-slate-500">甘:${sc.sweet} 辛:${sc.spicy} 珍:${sc.weird}</span>
+                            </div>
+                        `);
+                    } else if (sc.type === "yaminabe") {
+                        if (isYaminabeRevealed) {
+                            sweetSum += yaminabeStats.sweet;
+                            spicySum += yaminabeStats.spicy;
+                            weirdSum += yaminabeStats.weird;
+                            
+                            potContainer.insertAdjacentHTML('beforeend', `
+                                <div class="bg-gradient-to-br from-cyan-100 to-cyan-200 border-2 border-cyan-400 rounded-2xl flex flex-col items-center justify-center p-1 text-center shadow-sm text-slate-800 yaminabe-active">
+                                    <span class="text-xl">🔍</span>
+                                    <span class="font-bold truncate w-full mt-0.5 text-[9px]">かくし味（解析）</span>
+                                    <span class="text-[8px] text-cyan-600 font-black">甘:${yaminabeStats.sweet} 辛:${yaminabeStats.spicy} 珍:${yaminabeStats.weird}</span>
+                                </div>
+                            `);
+                        } else {
+                            potContainer.insertAdjacentHTML('beforeend', `
+                                <div class="bg-gradient-to-br from-slate-200 to-slate-300 border-2 border-slate-400 rounded-2xl flex flex-col items-center justify-center p-1 text-center shadow-sm text-slate-800 yaminabe-active">
+                                    <span class="text-xl">${sc.emoji}</span>
+                                    <span class="font-bold truncate w-full mt-0.5 text-[9px]">${sc.name}</span>
+                                    <span class="text-[8px] text-purple-600 font-black">甘:? 辛:? 珍:?</span>
+                                </div>
+                            `);
+                        }
+                    }
+                } else {
+                    potContainer.insertAdjacentHTML('beforeend', `
+                        <div class="border border-pink-100 bg-pink-50/20 rounded-2xl flex flex-col items-center justify-center p-1 text-center text-xs text-slate-400 min-h-[50px]">
+                            <i class="fa-solid fa-plus text-sm mb-0.5 text-pink-300"></i>
+                        </div>
+                    `);
+                }
+            }
+
+            let isSweetFixed = false;
+            let isSpicyFixed = false;
+            let isWeirdFixed = false;
+
+            activeEffects.forEach(effect => {
+                if (effect.effectType === "fix_sweet") isSweetFixed = true;
+                if (effect.effectType === "fix_spicy") isSpicyFixed = true;
+                if (effect.effectType === "fix_weird") isWeirdFixed = true;
+            });
+
+            if (isSweetFixed) sweetSum = targetSweet;
+            if (isSpicyFixed) spicySum = targetSpicy;
+            if (isWeirdFixed) weirdSum = targetWeird;
+
+            const elSweet = document.getElementById("current-sweet");
+            const elSpicy = document.getElementById("current-spicy");
+            const elWeird = document.getElementById("current-weird");
+
+            elSweet.textContent = sweetSum;
+            elSpicy.textContent = spicySum;
+            elWeird.textContent = weirdSum;
+
+            elSweet.className = isSweetFixed ? "text-pink-600 bg-pink-200 px-1.5 py-0.5 rounded shadow-inner animate-pulse" : "text-pink-500";
+            elSpicy.className = isSpicyFixed ? "text-orange-600 bg-orange-200 px-1.5 py-0.5 rounded shadow-inner animate-pulse" : "text-orange-500";
+            elWeird.className = isWeirdFixed ? "text-purple-600 bg-purple-200 px-1.5 py-0.5 rounded shadow-inner animate-pulse" : "text-purple-500";
+        }
+
+        function showBubble(text) {
+            const bubble = document.getElementById("bubble-reaction");
+            bubble.textContent = text;
+            bubble.className = "absolute top-2 right-2 md:right-8 bg-pink-100 text-pink-600 font-black text-xs px-3 py-1.5 rounded-2xl shadow-lg border border-pink-200 scale-100 transition-transform duration-300 z-10 whitespace-nowrap";
+            setTimeout(() => {
+                bubble.className = "absolute top-2 right-2 md:right-8 bg-pink-100 text-pink-600 font-black text-xs px-3 py-1.5 rounded-2xl shadow-lg border border-pink-200 scale-0 transition-transform duration-300 z-10 whitespace-nowrap";
+            }, 1500);
+        }
+
+        // --- STREAMING_CHUNK: Computing Dish Assessment and Battle Logic... -->
+        function serveDish() {
+            if (selectedCards.length === 0 || (selectedCards.length === 1 && selectedCards[0].card.type === "yaminabe")) {
+                showBubble("食材を入れてね！");
+                return;
+            }
+
+            const config = getDifficultyConfig(winStreak);
+
+            let pSweet = 0; let pSpicy = 0; let pWeird = 0;
+            let isSweetFixed = false;
+            let isSpicyFixed = false;
+            let isWeirdFixed = false;
+
+            selectedCards.forEach(sc => {
+                if (sc.card.type === "food") {
+                    pSweet += sc.card.sweet; pSpicy += sc.card.spicy; pWeird += sc.card.weird;
+                } else if (sc.card.type === "yaminabe") {
+                    pSweet += yaminabeStats.sweet; pSpicy += yaminabeStats.spicy; pWeird += yaminabeStats.weird;
+                }
+            });
+
+            activeEffects.forEach(eff => {
+                if (eff.effectType === "fix_sweet") isSweetFixed = true;
+                if (eff.effectType === "fix_spicy") isSpicyFixed = true;
+                if (eff.effectType === "fix_weird") isWeirdFixed = true;
+            });
+
+            if (isSweetFixed) pSweet = targetSweet;
+            if (isSpicyFixed) pSpicy = targetSpicy;
+            if (isWeirdFixed) pWeird = targetWeird;
+
+            let sSweet = 0; let sSpicy = 0; let sWeird = 0;
+            let bestDiff = 999;
+            let bestCombo = [FOOD_DECK[0], FOOD_DECK[1], FOOD_DECK[2]];
+
+            for (let attempt = 0; attempt < 25; attempt++) {
+                let c1, c2, c3;
+
+                if (sahiromYaminabeForced) {
+                    c1 = { sweet: yaminabeStats.sweet, spicy: yaminabeStats.spicy, weird: yaminabeStats.weird };
+                    c2 = FOOD_DECK[Math.floor(Math.random() * FOOD_DECK.length)];
+                    c3 = FOOD_DECK[Math.floor(Math.random() * FOOD_DECK.length)];
+                } else {
+                    c1 = FOOD_DECK[Math.floor(Math.random() * FOOD_DECK.length)];
+                    c2 = FOOD_DECK[Math.floor(Math.random() * FOOD_DECK.length)];
+                    c3 = FOOD_DECK[Math.floor(Math.random() * FOOD_DECK.length)];
+                }
+                
+                let sumSw = c1.sweet + c2.sweet + c3.sweet;
+                let sumSp = c1.spicy + c2.spicy + c3.spicy;
+                let sumWe = c1.weird + c2.weird + c3.weird;
+
+                let diff = Math.abs(sumSw - targetSweet) + Math.abs(sumSp - targetSpicy) + Math.abs(sumWe - targetWeird);
+                if (diff < bestDiff) {
+                    bestDiff = diff; bestCombo = [c1, c2, c3];
+                }
+            }
+
+            let mistakeChance = config.cpuMistakeChance; 
+            if (Math.random() < mistakeChance) {
+                let mistakeIdx = sahiromYaminabeForced ? (Math.floor(Math.random() * 2) + 1) : Math.floor(Math.random() * 3);
+                bestCombo[mistakeIdx] = FOOD_DECK.find(c => c.id === 5 || c.id === 3);
+            }
+
+            sSweet = 0; sSpicy = 0; sWeird = 0;
+            bestCombo.forEach(c => { sSweet += c.sweet; sSpicy += c.spicy; sWeird += c.weird; });
+
+            let rawSDiff = Math.abs(sSweet - targetSweet) + Math.abs(sSpicy - targetSpicy) + Math.abs(sWeird - targetWeird);
+            let minSDiff = config.minSDiff || 0;
+
+            if (rawSDiff < minSDiff) {
+                let shortage = minSDiff - rawSDiff;
+                if (sSweet >= targetSweet) {
+                    sSweet += shortage;
+                } else {
+                    if (sSweet - shortage >= 0) {
+                        sSweet -= shortage;
+                    } else {
+                        sSweet += shortage;
+                    }
+                }
+            }
+
+            const pDiff = Math.abs(pSweet - targetSweet) + Math.abs(pSpicy - targetSpicy) + Math.abs(pWeird - targetWeird);
+            const sDiff = Math.abs(sSweet - targetSweet) + Math.abs(sSpicy - targetSpicy) + Math.abs(sWeird - targetWeird);
+
+            const pPoints = Math.max(10, 100 - pDiff * 10);
+            
+            displayRoundResults(pSweet, pSpicy, pWeird, sSweet, sSpicy, sWeird, pDiff, sDiff, pPoints);
+        }
+
+        // --- STREAMING_CHUNK: Displaying Round Scores and Tool Drop calculations... -->
+        function displayRoundResults(pSweet, pSpicy, pWeird, sSweet, sSpicy, sWeird, pDiff, sDiff, pPoints) {
+            const config = getDifficultyConfig(winStreak);
+
+            document.getElementById("res-p-sweet").textContent = pSweet;
+            document.getElementById("res-p-spicy").textContent = pSpicy;
+            document.getElementById("res-p-weird").textContent = pWeird;
+            document.getElementById("res-p-diff").textContent = pDiff;
+
+            document.getElementById("res-s-sweet").textContent = sSweet;
+            document.getElementById("res-s-spicy").textContent = sSpicy;
+            document.getElementById("res-s-weird").textContent = sWeird;
+            document.getElementById("res-s-diff").textContent = sDiff;
+
+            const winnerText = document.getElementById("round-winner-text");
+            const criticText = document.getElementById("round-critic-text");
+            const nextBtn = document.getElementById("next-round-btn");
+            const dropAlert = document.getElementById("tool-drop-alert");
+            
+            dropAlert.classList.add("hidden");
+
+            if (pDiff <= sDiff) {
+                winStreak++;
+                totalPoints += pPoints;
+                updateTopBar();
+
+                winnerText.innerHTML = `<span class="text-pink-500 font-extrabold"><i class="fa-solid fa-crown mr-1"></i> さひろちゃん大満足！(連勝継続) +${pPoints}pt</span>`;
+                criticText.textContent = SAHIRO_DIALOGUES.victoryRound[Math.floor(Math.random() * SAHIRO_DIALOGUES.victoryRound.length)];
+                setSahiroExpression('happy');
+                playSfx('success');
+                nextBtn.textContent = "次の勝負へ！";
+                nextBtn.onclick = nextRound;
+                nextBtn.className = "w-full py-3.5 bg-gradient-to-r from-pink-400 to-purple-400 text-white font-black text-lg rounded-xl transition-all shadow-md active:scale-95";
+
+                let dropCount = 0;
+                let droppedTools = [];
+                let hasBonusDrop = activeEffects.some(e => e.effectType === "bonus_drop");
+
+                const prob = config.dropRates[pDiff] || 0;
+                if (Math.random() < prob) {
+                    dropCount++;
+                }
+
+                if (hasBonusDrop) {
+                    dropCount++;
+                }
+
+                for (let i = 0; i < dropCount; i++) {
+                    if (inventory.length < 5) {
+                        const droppedTool = TOOL_DECK[Math.floor(Math.random() * TOOL_DECK.length)];
+                        inventory.push(droppedTool);
+                        droppedTools.push(droppedTool.name);
+                    }
+                }
+
+                if (droppedTools.length > 0) {
+                    document.getElementById("dropped-tool-name").textContent = droppedTools.join("」と「");
+                    dropAlert.classList.remove("hidden");
+                }
+            } else {
+                winnerText.innerHTML = `<span class="text-purple-600 font-extrabold">誤差が大きかった…（敗北）</span>`;
+                criticText.textContent = SAHIRO_DIALOGUES.defeatRound[Math.floor(Math.random() * SAHIRO_DIALOGUES.defeatRound.length)];
+                setSahiroExpression('dizzy');
+                playSfx('fail');
+                nextBtn.textContent = "最終結果を見る";
+                nextBtn.onclick = displayGameOver;
+                nextBtn.className = "w-full py-3.5 bg-slate-500 hover:bg-slate-600 text-white font-black text-lg rounded-xl transition-all shadow-md active:scale-95";
+            }
+
+            document.getElementById("result-modal").classList.remove("hidden");
+        }
+
+        // --- STREAMING_CHUNK: Managing General UI Helpers and Avatar Facial expressions... -->
+        function nextRound() {
+            document.getElementById("result-modal").classList.add("hidden");
+            startNewRound();
+        }
+
+        function displayGameOver() {
+            document.getElementById("result-modal").classList.add("hidden");
+            document.getElementById("game-over-modal").classList.remove("hidden");
+
+            document.getElementById("final-streak-score").textContent = winStreak;
+            document.getElementById("final-total-points").textContent = totalPoints;
+
+            const titleText = document.getElementById("final-title-text");
+            
+            if (winStreak >= 50) titleText.textContent = "「伝説のグルメマスター」";
+            else if (winStreak >= 30) titleText.textContent = "「森の三ツ星シェフ」";
+            else if (winStreak >= 20) titleText.textContent = "「さひろちゃんのお気に入りコック」";
+            else if (winStreak >= 10) titleText.textContent = "「一般さひなー料理人」";
+            else titleText.textContent = "「見習いお料理初心者」";
+
+            document.getElementById("final-comment-text").textContent = `「もうお腹いっぱい！${winStreak}回も美味しいご飯を作ってくれてありがとう！また明日もよろしくね？」`;
+            setSahiroExpression('happy');
+        }
+
+        function resetGame() {
+            document.getElementById("game-over-modal").classList.add("hidden");
+            resetGameStates();
+            startNewRound();
+        }
+
+        function typeDialogue(text) {
+            const el = document.getElementById("dialogue-box");
+            el.innerHTML = "";
+            el.classList.add("typing");
+            
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    el.classList.remove("typing");
+                }
+            }, 25);
+        }
+
+        function setSahiroExpression(state) {
+            const eyesNormal = document.getElementById("sahiro-eyes");
+            const eyesDizzy = document.getElementById("sahiro-eyes-dizzy");
+            const eyesWink = document.getElementById("sahiro-eyes-wink");
+            const mouthNormal = document.getElementById("sahiro-mouth");
+            const mouthShock = document.getElementById("sahiro-mouth-shock");
+
+            eyesNormal.classList.add("hidden");
+            eyesDizzy.classList.add("hidden");
+            eyesWink.classList.add("hidden");
+            mouthNormal.classList.add("hidden");
+            mouthShock.classList.add("hidden");
+
+            const bubble = document.getElementById("bubble-reaction");
+            bubble.className = "absolute top-2 right-2 md:right-8 bg-pink-100 text-pink-600 font-black text-xs px-3 py-1.5 rounded-2xl shadow-lg border border-pink-200 scale-0 transition-transform duration-300 z-10 whitespace-nowrap";
+
+            if (state === 'happy') {
+                eyesNormal.classList.remove("hidden");
+                mouthNormal.classList.remove("hidden");
+                showBubble("おいし〜い！✨");
+            } else if (state === 'dizzy') {
+                eyesDizzy.classList.remove("hidden");
+                mouthShock.classList.remove("hidden");
+                showBubble("う、う〜ん…");
+            } else if (state === 'wink') {
+                eyesWink.classList.remove("hidden");
+                mouthNormal.classList.remove("hidden");
+                showBubble("えいっ！🍲");
+            } else {
+                eyesNormal.classList.remove("hidden");
+                mouthNormal.classList.remove("hidden");
+            }
+        }
+
+        function showHelpModal() {
+            playSfx('click');
+            document.getElementById("help-modal").classList.remove("hidden");
+        }
+
+        function closeHelpModal() {
+            playSfx('click');
+            document.getElementById("help-modal").classList.add("hidden");
+        }
+
+        function shareResult() {
+            const title = document.getElementById("final-title-text").textContent;
+            const scoreMsg = `『おねだりさひろの晩餐会 (サバイバル)』で【${winStreak}連勝】を達成！\n獲得称号：${title}\n`;
+            const hashtag = "#おねだりさひろの晩餐会 #羽澄さひろ #VEE\n";
+            const shareUrl = "https://vee-official.jp/";
+            
+            const tweetText = encodeURIComponent(scoreMsg + hashtag);
+            window.open(`https://twitter.com/intent/tweet?text=${tweetText}&url=${encodeURIComponent(shareUrl)}`, '_blank');
+        }
+
+    </script>
+</body>
+</html>
